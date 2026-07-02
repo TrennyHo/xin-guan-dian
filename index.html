@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>心觀點 生活諮商中心</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Space+Mono:wght@700&family=LXGW+WenKai+TC&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas-light: #F5F2ED;
+      --canvas-card:  #FDFAF6;
+      --canvas-deep:  #2A3A35;
+      --ink-1: #1E2D28;
+      --ink-2: #3D5149;
+      --ink-3: #6E8880;
+      --ink-4: #A3B8B2;
+      --sage:       #4A7C6F;
+      --sage-deep:  #365C52;
+      --sage-soft:  rgba(74, 124, 111, 0.10);
+      --sage-glow:  rgba(74, 124, 111, 0.30);
+      --amber:  #C4956A;
+      --mist:   #8FB3A8;
+      --border: #DDE5E3;
+      --font-display: 'Noto Serif TC', serif;
+      --font-body:    'Noto Sans TC', sans-serif;
+      --font-quote:   'LXGW WenKai TC', cursive;
+      --font-kicker:  'Space Mono', monospace;
+      --radius-card: 16px;
+      --radius-btn:  999px;
+      --radius-img:  12px;
+      --shadow-card:  0 2px 16px rgba(26, 45, 40, 0.06);
+      --shadow-hover: 0 6px 24px rgba(26, 45, 40, 0.10);
+      --transition: 220ms ease-out;
+      --page-mx: 13%;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--canvas-light);
+      color: var(--ink-2);
+      font: 400 16px/1.75 var(--font-body);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── Nav ─── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 242, 237, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--page-mx);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--ink-2);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--sage); }
+    .nav-cta {
+      background: var(--sage);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-btn);
+      padding: 10px 24px;
+      font: 700 13px var(--font-body);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover { background: var(--sage-deep); }
+    .nav-cta:active { transform: scale(0.97); }
+
+    /* ─── Hero ─── */
+    .hero {
+      padding: 80px var(--page-mx) 96px;
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      min-height: 520px;
+    }
+    .hero-copy { flex: 1; max-width: 560px; }
+    .hero-kicker {
+      font: 700 10px var(--font-kicker);
+      color: var(--sage);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-kicker::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--sage);
+    }
+    .hero-h1 {
+      font: 700 48px/1.2 var(--font-display);
+      color: var(--ink-1);
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+    .hero-h1 span { color: var(--sage); }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--ink-2);
+      line-height: 1.85;
+      max-width: 400px;
+      margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-btn);
+      padding: 14px 32px;
+      font: 700 15px var(--font-body);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { background: var(--sage-deep); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--sage);
+      border: 1.5px solid var(--sage);
+      border-radius: var(--radius-btn);
+      padding: 13px 28px;
+      font: 700 15px var(--font-body);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-secondary:hover { background: var(--sage-soft); }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    .hero-visual {
+      flex: 0 0 380px;
+      height: 420px;
+      background: linear-gradient(160deg, #D8E6E2 0%, #C5D9D4 100%);
+      border-radius: var(--radius-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-ripple {
+      width: 200px;
+      height: 200px;
+      opacity: 0.9;
+    }
+
+    /* ─── Section common ─── */
+    .section-kicker {
+      font: 700 10px var(--font-kicker);
+      color: var(--sage);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font: 700 32px/1.3 var(--font-display);
+      color: var(--ink-1);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--ink-3);
+      text-align: center;
+      max-width: 460px;
+      margin: 0 auto 56px;
+      line-height: 1.75;
+    }
+
+    /* ─── Symptoms ─── */
+    .symptoms {
+      padding: 96px var(--page-mx);
+    }
+    .symptom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .symptom-card {
+      background: var(--canvas-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 40px 32px 36px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .symptom-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .symptom-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--sage-soft);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .symptom-icon svg { width: 22px; height: 22px; }
+    .symptom-card h3 {
+      font: 700 20px/1.3 var(--font-display);
+      color: var(--ink-1);
+      margin-bottom: 12px;
+    }
+    .symptom-card p {
+      font-size: 15px;
+      color: var(--ink-3);
+      line-height: 1.75;
+    }
+
+    /* ─── Services ─── */
+    .services {
+      padding: 96px var(--page-mx);
+      background: var(--canvas-card);
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card.free {
+      background: linear-gradient(135deg, #EEF4F2 0%, var(--canvas-card) 100%);
+      border-color: var(--sage-glow);
+    }
+    .service-badge {
+      display: inline-block;
+      background: var(--sage);
+      color: #fff;
+      font: 700 9px var(--font-kicker);
+      letter-spacing: 0.12em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .service-card {
+      background: var(--canvas-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 40px 32px 36px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .service-kicker {
+      font: 700 9px var(--font-kicker);
+      color: var(--sage);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .service-card h3 {
+      font: 700 24px/1.3 var(--font-display);
+      color: var(--ink-1);
+      margin-bottom: 14px;
+    }
+    .service-card p {
+      font-size: 15px;
+      color: var(--ink-3);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+    .service-link {
+      font: 700 14px var(--font-body);
+      color: var(--sage);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap var(--transition);
+    }
+    .service-link:hover { gap: 10px; }
+    .service-link::after {
+      content: '→';
+      font-size: 16px;
+      transition: transform var(--transition);
+    }
+
+    /* ─── Quote ─── */
+    .quote-section {
+      background: var(--canvas-deep);
+      padding: 96px var(--page-mx);
+      text-align: center;
+    }
+    .quote-mark {
+      font: 700 64px/1 var(--font-display);
+      color: var(--sage);
+      opacity: 0.4;
+      margin-bottom: 8px;
+    }
+    .quote-text {
+      font: 400 24px/1.8 var(--font-quote);
+      color: #F5F2ED;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+    .quote-attr {
+      font: 700 10px var(--font-kicker);
+      color: var(--ink-4);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ─── CTA Banner ─── */
+    .cta-banner {
+      background: var(--sage);
+      padding: 72px var(--page-mx);
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font: 700 32px/1.3 var(--font-display);
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .cta-banner p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 32px;
+      line-height: 1.75;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--sage-deep);
+      border: none;
+      border-radius: var(--radius-btn);
+      padding: 14px 36px;
+      font: 700 15px var(--font-body);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-white:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .btn-white:active { transform: scale(0.97); }
+
+    /* ─── Footer ─── */
+    .footer {
+      background: var(--canvas-deep);
+      padding: 56px var(--page-mx) 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+    }
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--ink-4);
+      line-height: 1.75;
+      margin-top: 20px;
+      max-width: 280px;
+    }
+    .footer-contact h4 {
+      font: 700 10px var(--font-kicker);
+      color: var(--mist);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-contact a, .footer-contact span {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-4);
+      text-decoration: none;
+      line-height: 2;
+      transition: color var(--transition);
+    }
+    .footer-contact a:hover { color: #F5F2ED; }
+    .footer-copy {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px var(--page-mx) 20px;
+      background: var(--canvas-deep);
+    }
+    .footer-copy p {
+      font-size: 12px;
+      color: var(--ink-4);
+      text-align: center;
+      opacity: 0.6;
+    }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 960px) {
+      :root { --page-mx: 6%; }
+      .hero {
+        flex-direction: column;
+        padding: 56px var(--page-mx) 64px;
+        gap: 48px;
+      }
+      .hero-copy { max-width: 100%; }
+      .hero-h1 { font-size: 36px; }
+      .hero-visual { flex: none; width: 100%; height: 280px; }
+      .symptom-grid, .service-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .footer {
+        flex-direction: column;
+        gap: 32px;
+      }
+    }
+    @media (max-width: 600px) {
+      :root { --page-mx: 5%; }
+      .nav { padding: 0 5%; height: 56px; }
+      .nav-links { display: none; }
+      .hero-h1 { font-size: 30px; }
+      .hero-sub { font-size: 15px; }
+      .section-title { font-size: 26px; }
+      .quote-text { font-size: 20px; }
+      .cta-banner h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── 1. Nav ─── -->
+  <nav class="nav">
+    <a href="#" class="nav-logo">
+      <svg width="168" height="38" viewBox="0 0 168 38" fill="none">
+        <circle cx="16" cy="19" r="7"  fill="#4A7C6F"/>
+        <circle cx="16" cy="19" r="14" stroke="#4A7C6F" stroke-width="1.1" fill="none" opacity="0.5"/>
+        <circle cx="16" cy="19" r="21" stroke="#4A7C6F" stroke-width=".75" fill="none" opacity="0.2"/>
+        <text x="16" y="23.5" font-family="'Noto Serif TC',serif" font-weight="700" font-size="8.5" fill="#FDFAF6" text-anchor="middle">心</text>
+        <text x="44" y="21" font-family="'Noto Serif TC',serif" font-weight="700" font-size="16" fill="#1E2D28" letter-spacing="2">心觀點</text>
+        <line x1="44" y1="27" x2="132" y2="27" stroke="#DDE5E3" stroke-width=".75"/>
+        <text x="44" y="35" font-family="'Space Mono',monospace" font-weight="700" font-size="6" fill="#A3B8B2" letter-spacing="3">LIFE COUNSELING CENTER</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="#about">關於心觀點</a>
+      <a href="#services">諮商服務</a>
+      <a href="#pricing">收費說明</a>
+      <a href="#articles">文章</a>
+    </div>
+    <button class="nav-cta">立即預約諮商</button>
+  </nav>
+
+  <!-- ─── 2. Hero ─── -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-kicker">Life Counseling · 心觀點</div>
+      <h1 class="hero-h1">換一個觀點<br>生活就<span>不一樣</span></h1>
+      <p class="hero-sub">你不是不夠努力——你只是還沒找到讓你卡住的那個盲點。心觀點陪你看見它，然後走過去。</p>
+      <div class="hero-ctas">
+        <button class="btn-primary">開始諮商</button>
+        <button class="btn-secondary">了解服務</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="hero-ripple" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="24" fill="#4A7C6F"/>
+        <circle cx="100" cy="100" r="48" stroke="#4A7C6F" stroke-width="1.4" fill="none" opacity="0.5"/>
+        <circle cx="100" cy="100" r="72" stroke="#4A7C6F" stroke-width="1" fill="none" opacity="0.3"/>
+        <circle cx="100" cy="100" r="96" stroke="#4A7C6F" stroke-width=".7" fill="none" opacity="0.15"/>
+        <text x="100" y="108" font-family="'Noto Serif TC',serif" font-weight="700" font-size="22" fill="#FDFAF6" text-anchor="middle">心</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ─── 3. Symptoms ─── -->
+  <section class="symptoms" id="about">
+    <div class="section-kicker">Common Feelings</div>
+    <h2 class="section-title">你是否也有這樣的感受</h2>
+    <p class="section-desc">很多時候，問題不在於你不夠好，而在於你用了同一個角度看太久。</p>
+    <div class="symptom-grid">
+      <!-- Card 1 -->
+      <div class="symptom-card">
+        <div class="symptom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4A7C6F" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 14.5c0 0 1.5 2 4 2s4-2 4-2" opacity=".4"/>
+            <line x1="9" y1="9" x2="9.01" y2="9"/>
+            <line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+        </div>
+        <h3>情緒卡住了</h3>
+        <p>知道不對，但就是動不了。每天努力撐著，卻說不出到底哪裡不對勁。</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="symptom-card">
+        <div class="symptom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4A7C6F" stroke-width="1.8" stroke-linecap="round">
+            <path d="M21 12a9 9 0 11-6.22-8.56"/>
+            <polyline points="21 3 21 9 15 9" opacity=".6"/>
+          </svg>
+        </div>
+        <h3>反覆循環</h3>
+        <p>同樣的問題一再出現。換了環境、換了對象，結果卻像複製貼上。</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="symptom-card">
+        <div class="symptom-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4A7C6F" stroke-width="1.8" stroke-linecap="round">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            <line x1="9" y1="10" x2="15" y2="10" opacity=".4"/>
+          </svg>
+        </div>
+        <h3>說不清楚</h3>
+        <p>不是不想說，是說出來的跟心裡想的永遠差一截。越解釋越覺得沒人懂。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 4. Services ─── -->
+  <section class="services" id="services">
+    <div class="section-kicker">Our Services</div>
+    <h2 class="section-title">服務項目</h2>
+    <p class="section-desc">每一項服務的邏輯都一致：先看清楚卡住你的那個點，再用對應的方法把它梳理清楚。</p>
+    <div class="service-grid">
+      <!-- Service 00 — Free -->
+      <div class="service-card free">
+        <span class="service-badge">完全免費</span>
+        <div class="service-kicker">00 — Personality</div>
+        <h3>一對一人格特質分析</h3>
+        <p>透過標準化人格測驗加上對談解析，協助你看清楚自己的特質、慣性反應模式，以及這些如何影響你現在面對的處境。</p>
+        <a href="#" class="service-link">預約免費分析</a>
+      </div>
+      <!-- Service 01 -->
+      <div class="service-card">
+        <div class="service-kicker">01 — Crisis</div>
+        <h3>危機緊急疏導</h3>
+        <p>失業、離婚、親人離世，或就是過不去的關卡——透過一對一密集對談，快速從混亂當機拉回至少能正常運作的狀態。</p>
+        <a href="#" class="service-link">了解更多</a>
+      </div>
+      <!-- Service 02 -->
+      <div class="service-card">
+        <div class="service-kicker">02 — Reading</div>
+        <h3>閱讀理解修復</h3>
+        <p>讀完卻沒印象、同一段反覆看還是不懂——透過逐字查核，找出你跳過或誤解的關鍵字，讓理解力真正提升。</p>
+        <a href="#" class="service-link">了解更多</a>
+      </div>
+      <!-- Service 03 -->
+      <div class="service-card">
+        <div class="service-kicker">03 — Diagnosis</div>
+        <h3>處境診斷指南</h3>
+        <p>工作卡關、事業停滯、說不出哪裡不對——協助你辨識自己或團隊所處的狀態，並拿到對應的具體行動步驟。</p>
+        <a href="#" class="service-link">了解更多</a>
+      </div>
+      <!-- Service 04 -->
+      <div class="service-card">
+        <div class="service-kicker">04 — Belief</div>
+        <h3>錯誤觀念排查矯正</h3>
+        <p>同一領域反覆做錯決定、一直吃虧——找出腦中從沒被檢視過的錯誤觀念，逐一拿出來重新矯正。</p>
+        <a href="#" class="service-link">了解更多</a>
+      </div>
+      <!-- Service 05 -->
+      <div class="service-card">
+        <div class="service-kicker">05 — Memory</div>
+        <h3>創傷記憶釋放對談</h3>
+        <p>明明已過去很久，某些時刻還是會冒出來——透過結構化對談，讓過去的記憶鬆開對你現在的束縛。</p>
+        <a href="#" class="service-link">了解更多</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 5. Quote ─── -->
+  <section class="quote-section">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">你不需要變成另一個人。你只需要看見，是什麼讓你一直用同一個方式面對不同的問題。</p>
+    <div class="quote-attr">心觀點 · Heart Perspective</div>
+  </section>
+
+  <!-- ─── 6. CTA Banner ─── -->
+  <section class="cta-banner">
+    <h2>準備好換一個觀點了嗎</h2>
+    <p>第一步不需要很大，只需要願意停下來看一看。</p>
+    <button class="btn-white">預約諮商</button>
+  </section>
+
+  <!-- ─── 7. Footer ─── -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <svg width="148" height="34" viewBox="0 0 168 38" fill="none">
+        <circle cx="16" cy="19" r="7"  fill="#4A7C6F"/>
+        <circle cx="16" cy="19" r="14" stroke="#4A7C6F" stroke-width="1.1" fill="none" opacity="0.4"/>
+        <circle cx="16" cy="19" r="21" stroke="#4A7C6F" stroke-width=".75" fill="none" opacity="0.15"/>
+        <text x="16" y="23.5" font-family="'Noto Serif TC',serif" font-weight="700" font-size="8.5" fill="#FDFAF6" text-anchor="middle">心</text>
+        <text x="44" y="21" font-family="'Noto Serif TC',serif" font-weight="700" font-size="16" fill="#F5F2ED" letter-spacing="2">心觀點</text>
+        <line x1="44" y1="27" x2="132" y2="27" stroke="rgba(255,255,255,0.1)" stroke-width=".75"/>
+        <text x="44" y="35" font-family="'Space Mono',monospace" font-weight="700" font-size="6" fill="#6E8880" letter-spacing="3">LIFE COUNSELING CENTER</text>
+      </svg>
+      <p>清醒的溫柔——有方法，有深度，讓人安心停下來。</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <a href="mailto:hello@heartperspective.tw">hello@heartperspective.tw</a>
+      <span>台北市大安區</span>
+      <span>週一至週五 10:00–20:00</span>
+    </div>
+  </footer>
+  <div class="footer-copy">
+    <p>© 2026 心觀點 生活諮商中心. All rights reserved.</p>
+  </div>
+
+</body>
+</html>
